@@ -44,16 +44,30 @@ if (! function_exists('maxboxy_register_abilities') ) {
         // Register the ability to list all block patterns.
         wp_register_ability( 'maxboxy/panel-options', array(
             'label' => __( 'MaxBoxy - Get or Update MaxBoxy Panel Options', 'maxboxy' ),
-            'description' => __( 'Read the options for a FloatAny or InjectAny panel, or update one existing option by providing its group, key, and value.', 'maxboxy' ),
+            'description' => __( 'Read or update options for a specific FloatAny (float_any) or InjectAny (inject_any) panel. Provide panel_id. If panel_id is omitted, this ability lists accessible panel IDs and titles for both strains. Before updating an option, consult the official MaxBoxy documentation for its valid values: https://maxpressy.com/maxboxy/documentation/. The loading_options fields auto_loading, test_mode, and location accept only their documented values.', 'maxboxy' ),
             'category' => 'maxboxy-ai-tools',
             'execute_callback' => 'maxboxy_ability_callback_get_maxboxy_panel_options',
             'permission_callback' => function( $input ) {
                 $panel_id = isset( $input['panel_id'] ) ? absint( $input['panel_id'] ) : 0;
-                if ( ! $panel_id || ! get_post( $panel_id ) ) {
+                if ( ! $panel_id ) {
+                    return current_user_can( 'edit_posts' );
+                }
+
+                $post = get_post( $panel_id );
+                if ( ! $post ) {
                     return new WP_Error( 'maxboxy_invalid_panel', __( 'A valid panel ID is required.', 'maxboxy' ) );
                 }
 
-                return current_user_can( 'edit_post', $panel_id );
+                if ( ! in_array( $post->post_type, array( 'inject_any', 'float_any' ), true ) ) {
+                    // Let the callback return the specific unsupported panel type error.
+                    return true;
+                }
+
+                if ( ! current_user_can( 'edit_post', $panel_id ) ) {
+                    return false;
+                }
+
+                return true;
             },
             'meta' => array(
                 'public'       => true,
@@ -80,7 +94,7 @@ if (! function_exists('maxboxy_register_abilities') ) {
                     'panel_id' => [
                         'type'        => 'integer',
                         'minimum'     => 1,
-                        'description' => __( 'The ID of the post to query, must be a positive integer. It must belong to one of the MaxBoxy post types, i.e. the ID of a FloatAny or InjectAny post.', 'maxboxy' ),
+                        'description' => __( 'Optional positive ID of a FloatAny (float_any) or InjectAny (inject_any) panel. Provide it to read or update that panel. Omit it to list accessible panel IDs and titles for both strains.', 'maxboxy' ),
                     ],
                     'action' => [
                         'type'        => 'string',
@@ -100,15 +114,42 @@ if (! function_exists('maxboxy_register_abilities') ) {
                     ],
                     'option_value' => [
                         'type'        => [ 'string', 'number', 'integer', 'boolean', 'object', 'array', 'null' ],
-                        'description' => __( 'New value for the option. Use the same shape and value type as the existing option.', 'maxboxy' ),
+                        'description' => __( 'New value for the option. Use the same shape and value type as the existing option, and consult the official MaxBoxy documentation for valid values: https://maxpressy.com/maxboxy/documentation/. Validated loading_options values: auto_loading accepts "enabled" or "disabled"; test_mode accepts the strings "0" or "1" (default "0"); location accepts "head", "top", or "bottom" for inject_any, and "left-topped", "left-centered", "left-bottomed", "center", "topped-center", "center-bottomed", "right-topped", "right-centered", or "right-bottomed" for float_any. Defaults are "top" for inject_any and "center" for float_any.', 'maxboxy' ),
                     ],
                 ],
-                'required' => [ 'panel_id' ],
                 'additionalProperties' => false,
             ],
             'output_schema' => [
                 'type'       => 'object',
                 'properties' => [
+                    'message' => [ 'type' => 'string' ],
+                    'panels' => [
+                        'type' => 'object',
+                        'properties' => [
+                            'inject_any' => [
+                                'type' => 'array',
+                                'items' => [
+                                    'type' => 'object',
+                                    'properties' => [
+                                        'id' => [ 'type' => 'integer' ],
+                                        'title' => [ 'type' => 'string' ],
+                                    ],
+                                    'required' => [ 'id', 'title' ],
+                                ],
+                            ],
+                            'float_any' => [
+                                'type' => 'array',
+                                'items' => [
+                                    'type' => 'object',
+                                    'properties' => [
+                                        'id' => [ 'type' => 'integer' ],
+                                        'title' => [ 'type' => 'string' ],
+                                    ],
+                                    'required' => [ 'id', 'title' ],
+                                ],
+                            ],
+                        ],
+                    ],
                     'post_type' => [ 'type' => 'string' ],
                     'auto_loading' => [ 'type' => 'string' ],
                     'location' => [ 'type' => 'string' ],
@@ -290,8 +331,7 @@ if (! function_exists('maxboxy_register_abilities') ) {
                     ],
                     'splitter_info' => [ 'type' => ['string', 'null'] ],
                 ],
-                'required' => [ 'post_type' ],
-                'description' => __( 'Result is pulled from the various post meta fields: "auto_loading", "location" and "test_mode" are data from each post no matter the type InjectAny or FloatAny, while "post_type" is the generated post type. Further, under the "style_options" parameter is the data that is pulled from "_mb_injectany" or "_mb_floatany" post meta fields, based on which post type it is for the specified post ID. Also, other parameters are post type independent, "conversion_options" and "conditional_options", are getting the data from the meta fields "_mb_maxboxy_conversion" and "_mb_maxboxy_conditionals" respectively. "splitter_info" parameter contains information received from the "_mb_maxboxy_splitter_info" meta field if the MaxBoxy splitter Addon is active.', 'maxboxy' ),
+                'description' => __( 'When panel_id is omitted, returns a message and accessible panel IDs and titles grouped under inject_any and float_any. With panel_id, the result is pulled from the various post meta fields: "auto_loading", "location" and "test_mode" are data from each post no matter the type InjectAny or FloatAny, while "post_type" is the generated post type. Further, under the "style_options" parameter is the data that is pulled from "_mb_injectany" or "_mb_floatany" post meta fields, based on which post type it is for the specified post ID. Also, other parameters are post type independent, "conversion_options" and "conditional_options", are getting the data from the meta fields "_mb_maxboxy_conversion" and "_mb_maxboxy_conditionals" respectively. "splitter_info" parameter contains information received from the "_mb_maxboxy_splitter_info" meta field if the MaxBoxy splitter Addon is active.', 'maxboxy' ),
             ],
             
         ));
@@ -369,7 +409,40 @@ if (! function_exists('maxboxy_ability_callback_get_maxboxy_panel_options') ) {
     function maxboxy_ability_callback_get_maxboxy_panel_options( $input ) {
         $input = is_array( $input ) ? $input : array();
         $id = isset( $input['panel_id'] ) ? absint( $input['panel_id'] ) : 0;
-        $post = $id ? get_post( $id ) : null;
+        if ( ! $id ) {
+            $panels = array(
+                'inject_any' => array(),
+                'float_any'  => array(),
+            );
+
+            foreach ( array_keys( $panels ) as $panel_type ) {
+                $items = get_posts(
+                    array(
+                        'post_type'      => $panel_type,
+                        'post_status'    => 'any',
+                        'posts_per_page' => -1,
+                        'orderby'        => 'title',
+                        'order'          => 'ASC',
+                    )
+                );
+
+                foreach ( $items as $panel ) {
+                    if ( current_user_can( 'edit_post', $panel->ID ) ) {
+                        $panels[ $panel_type ][] = array(
+                            'id'    => (int) $panel->ID,
+                            'title' => get_the_title( $panel->ID ),
+                        );
+                    }
+                }
+            }
+
+            return array(
+                'message' => __( 'This ability can read and update a specific FloatAny or InjectAny panel. Provide one of the panel IDs below as panel_id.', 'maxboxy' ),
+                'panels'  => $panels,
+            );
+        }
+
+        $post = get_post( $id );
 
         if ( ! $post ) {
             return new WP_Error( 'maxboxy_invalid_panel', __( 'The post ID is invalid.', 'maxboxy' ) );
@@ -407,6 +480,31 @@ if (! function_exists('maxboxy_ability_callback_get_maxboxy_panel_options') ) {
                 }
 
                 $new_value = $input['option_value'];
+                if ( 'auto_loading' === $key && ! in_array( $new_value, array( 'enabled', 'disabled' ), true ) ) {
+                    return new WP_Error(
+                        'maxboxy_invalid_auto_loading_value',
+                        __( 'The auto_loading option accepts only "enabled" or "disabled". See https://maxpressy.com/maxboxy/documentation/ for MaxBoxy loading settings.', 'maxboxy' )
+                    );
+                }
+                if ( 'test_mode' === $key && ! in_array( $new_value, array( '0', '1' ), true ) ) {
+                    return new WP_Error(
+                        'maxboxy_invalid_test_mode_value',
+                        __( 'The test_mode option accepts only the strings "0" or "1". The default is "0".', 'maxboxy' )
+                    );
+                }
+                if ( 'location' === $key ) {
+                    $allowed_locations = 'inject_any' === $post_type
+                        ? array( 'head', 'top', 'bottom' )
+                        : array( 'left-topped', 'left-centered', 'left-bottomed', 'center', 'topped-center', 'center-bottomed', 'right-topped', 'right-centered', 'right-bottomed' );
+
+                    if ( ! in_array( $new_value, $allowed_locations, true ) ) {
+                        return new WP_Error(
+                            'maxboxy_invalid_location_value',
+                            __( 'inject_any panels accept location values "head", "top", or "bottom" (default: "top"). float_any panels accept "left-topped", "left-centered", "left-bottomed", "center", "topped-center", "center-bottomed", "right-topped", "right-centered", or "right-bottomed" (default: "center").', 'maxboxy' )
+                        );
+                    }
+                }
+
                 $existing_values = get_post_meta( $id, $key, false );
                 if ( ! empty( $existing_values ) && get_post_meta( $id, $key, true ) === $new_value ) {
                     // The requested value is already stored; WordPress returns false for no-op updates.

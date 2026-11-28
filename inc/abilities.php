@@ -335,6 +335,123 @@ if (! function_exists('maxboxy_register_abilities') ) {
             ],
             
         ));
+
+        // Register an ability to read and update global MaxBoxy settings.
+        wp_register_ability( 'maxboxy/global-settings', array(
+            'label' => __( 'MaxBoxy - Get or Update Global Settings', 'maxboxy' ),
+            'description' => __( 'Read the currently saved MaxBoxy global settings by default, or update one available option using action "update", option_key, and option_value. Availability depends on multisite status, MaxBoxy Pro licensing, conversions, and the Splitter addon.', 'maxboxy' ),
+            'category' => 'maxboxy-ai-tools',
+            'execute_callback' => 'maxboxy_ability_callback_global_settings',
+            'permission_callback' => function() {
+                return current_user_can( 'manage_options' );
+            },
+            'meta' => array(
+                'public'       => true,
+                'show_in_rest' => true,
+                'mcp'          => array(
+                    'public' => true,
+                ),
+                'annotations'  => array(
+                    'readonly'    => false,
+                    'destructive' => true,
+                    'idempotent'  => true,
+                ),
+            ),
+            'input_schema' => array(
+                'type'       => 'object',
+                'properties' => array(
+                    'action' => array(
+                        'type'        => 'string',
+                        'enum'        => array( 'read', 'update' ),
+                        'default'     => 'read',
+                        'description' => __( 'Read saved settings (default), or update one available setting.', 'maxboxy' ),
+                    ),
+                    'option_key' => array(
+                        'type'        => 'string',
+                        'description' => __( 'Setting ID to update. Available IDs are enqueue_place, modal_offer, enable_functional_buttons, large_screen_break_point, remove_wpautop, uninstall_setting, enable_conversions, enable_conditionals, enable_duplicator, and enable_splitter. Some IDs are available only under the conditions described by this ability.', 'maxboxy' ),
+                    ),
+                    'option_value' => array(
+                        'type'        => array( 'string', 'integer', 'null' ),
+                        'description' => __( 'Ignored in read mode; required in update mode. enqueue_place: "overall" or "on_demand"; modal_offer: "yes" or "no"; large_screen_break_point: integer 200–3000. Toggle fields accept the strings "1" or "0"; an empty string is also accepted as the default false value. uninstall_setting is available only on single-site or the main site. enable_conversions, enable_conditionals, and enable_duplicator require an active licensed MaxBoxy Pro. enable_splitter requires conversions enabled and the MaxBoxy Splitter addon active.', 'maxboxy' ),
+                    ),
+                ),
+                'additionalProperties' => false,
+            ),
+            'output_schema' => array(
+                'type'       => 'object',
+                'properties' => array(
+                    'settings' => array(
+                        'type'       => 'object',
+                        'properties' => array(
+                            'enqueue_place' => array(
+                                'type'        => 'string',
+                                'enum'        => array( 'overall', 'on_demand' ),
+                                'default'     => 'overall',
+                                'description' => __( 'Loading plugin files: load site-wide or only on pages where panels appear.', 'maxboxy' ),
+                            ),
+                            'modal_offer' => array(
+                                'type'        => 'string',
+                                'enum'        => array( 'yes', 'no' ),
+                                'default'     => 'yes',
+                                'description' => __( 'Offer starting panel patterns in a modal when starting a new panel design.', 'maxboxy' ),
+                            ),
+                            'enable_functional_buttons' => array(
+                                'type'        => 'string',
+                                'enum'        => array( '', '0', '1' ),
+                                'default'     => '',
+                                'description' => __( 'Enable functional buttons that can close or toggle a panel.', 'maxboxy' ),
+                            ),
+                            'large_screen_break_point' => array(
+                                'type'        => 'integer',
+                                'minimum'     => 200,
+                                'maximum'     => 3000,
+                                'default'     => 992,
+                                'description' => __( 'Pixel width at which the site is treated as a large screen; panel size settings depend on this value.', 'maxboxy' ),
+                            ),
+                            'remove_wpautop' => array(
+                                'type'        => 'string',
+                                'enum'        => array( '', '0', '1' ),
+                                'default'     => '',
+                                'description' => __( 'Prevent WordPress wpautop from adding empty paragraphs. This affects the whole site.', 'maxboxy' ),
+                            ),
+                            'uninstall_setting' => array(
+                                'type'        => 'string',
+                                'enum'        => array( '', '0', '1' ),
+                                'default'     => '',
+                                'description' => __( 'Delete all global plugin settings from the database when MaxBoxy is deleted; omitted on multisite subsites.', 'maxboxy' ),
+                            ),
+                            'enable_conversions' => array(
+                                'type'        => 'string',
+                                'enum'        => array( '', '0', '1' ),
+                                'default'     => '',
+                                'description' => __( 'Enable the Conversions module, which supports panel goals and features that use browser local storage. Requires an active licensed MaxBoxy Pro.', 'maxboxy' ),
+                            ),
+                            'enable_conditionals' => array(
+                                'type'        => 'string',
+                                'enum'        => array( '', '0', '1' ),
+                                'default'     => '',
+                                'description' => __( 'Enable the Conditionals module. Requires an active licensed MaxBoxy Pro.', 'maxboxy' ),
+                            ),
+                            'enable_duplicator' => array(
+                                'type'        => 'string',
+                                'enum'        => array( '', '0', '1' ),
+                                'default'     => '',
+                                'description' => __( 'Enable the Duplicator module. Requires an active licensed MaxBoxy Pro.', 'maxboxy' ),
+                            ),
+                            'enable_splitter' => array(
+                                'type'        => 'string',
+                                'enum'        => array( '', '0', '1' ),
+                                'default'     => '',
+                                'description' => __( 'Enable the Splitter module. Available only when conversions are enabled and the MaxBoxy Splitter addon is active.', 'maxboxy' ),
+                            ),
+                        ),
+                    ),
+                    'updated_option' => array( 'type' => 'string' ),
+                ),
+                'required' => array( 'settings' ),
+                'description' => __( 'Returns current settings, with each available option as a key. Conditional settings are omitted when their requirements are not met.', 'maxboxy' ),
+            ),
+        ));
         
         // Register the ability to list all block patterns.
         wp_register_ability( 'maxboxy/list-patterns', array(
@@ -566,6 +683,120 @@ if (! function_exists('maxboxy_ability_callback_get_maxboxy_panel_options') ) {
             if ( is_array( $splitter_meta ) && isset( $splitter_meta['is_splitted_from'] ) ) {
                 $result['splitter_info'] = $splitter_meta['is_splitted_from'];
             }
+        }
+
+        return $result;
+    }
+}
+
+
+// Callback for reading or updating global MaxBoxy settings.
+if ( ! function_exists( 'maxboxy_ability_callback_global_settings' ) ) {
+    function maxboxy_ability_callback_global_settings( $input = array() ) {
+        $input = is_array( $input ) ? $input : array();
+        $action = isset( $input['action'] ) && is_string( $input['action'] ) ? $input['action'] : 'read';
+
+        if ( ! in_array( $action, array( 'read', 'update' ), true ) ) {
+            return new WP_Error( 'maxboxy_invalid_action', __( 'Action must be "read" or "update".', 'maxboxy' ) );
+        }
+
+        $stored_options = get_option( '_maxboxy_options', array() );
+        $stored_options = is_array( $stored_options ) ? $stored_options : array();
+        $pro_active = class_exists( 'Max_Boxy_Pro' ) && Max_Boxy_Pro::getLicense() !== '';
+
+        $get_available_keys = static function( $options ) use ( $pro_active ) {
+            $available = array(
+                'enqueue_place',
+                'modal_offer',
+                'enable_functional_buttons',
+                'large_screen_break_point',
+                'remove_wpautop',
+            );
+
+            if ( ! is_multisite() || is_main_site() ) {
+                $available[] = 'uninstall_setting';
+            }
+
+            if ( $pro_active ) {
+                $available[] = 'enable_conversions';
+                $available[] = 'enable_conditionals';
+                $available[] = 'enable_duplicator';
+            }
+
+            if ( ! empty( $options['enable_conversions'] ) && class_exists( 'Max_Boxy_Splitter' ) ) {
+                $available[] = 'enable_splitter';
+            }
+
+            return $available;
+        };
+
+        $available_keys = $get_available_keys( $stored_options );
+
+        if ( 'update' === $action ) {
+            if ( ! isset( $input['option_key'] ) || ! is_string( $input['option_key'] ) || ! array_key_exists( 'option_value', $input ) ) {
+                return new WP_Error( 'maxboxy_missing_update_input', __( 'Updating a setting requires option_key and option_value.', 'maxboxy' ) );
+            }
+
+            $key = $input['option_key'];
+            $value = $input['option_value'];
+
+            if ( ! in_array( $key, $available_keys, true ) ) {
+                return new WP_Error( 'maxboxy_unavailable_global_option', __( 'That global setting is invalid or is unavailable under the current site and addon conditions.', 'maxboxy' ) );
+            }
+
+            $valid_value = false;
+            if ( 'enqueue_place' === $key ) {
+                $valid_value = is_string( $value ) && in_array( $value, array( 'overall', 'on_demand' ), true );
+            } elseif ( 'modal_offer' === $key ) {
+                $valid_value = is_string( $value ) && in_array( $value, array( 'yes', 'no' ), true );
+            } elseif ( 'large_screen_break_point' === $key ) {
+                $valid_value = is_int( $value ) && $value >= 200 && $value <= 3000;
+            } elseif ( in_array( $key, array( 'enable_functional_buttons', 'remove_wpautop', 'uninstall_setting', 'enable_conversions', 'enable_conditionals', 'enable_duplicator', 'enable_splitter' ), true ) ) {
+                $valid_value = is_string( $value ) && in_array( $value, array( '', '0', '1' ), true );
+            }
+
+            if ( ! $valid_value ) {
+                return new WP_Error( 'maxboxy_invalid_global_option_value', __( 'The value is not valid for the selected global setting. Check the setting description for its accepted values and range.', 'maxboxy' ) );
+            }
+
+            $stored_options[ $key ] = $value;
+            update_option( '_maxboxy_options', $stored_options );
+
+            $latest_options = get_option( '_maxboxy_options', array() );
+            if ( ! is_array( $latest_options ) || ! array_key_exists( $key, $latest_options ) || $latest_options[ $key ] !== $value ) {
+                return new WP_Error( 'maxboxy_global_option_update_failed', __( 'The global setting could not be updated.', 'maxboxy' ) );
+            }
+
+            $stored_options = $latest_options;
+            $available_keys = $get_available_keys( $stored_options );
+        }
+
+        $defaults = array(
+            'enqueue_place'              => 'overall',
+            'modal_offer'                => 'yes',
+            'enable_functional_buttons'  => '',
+            'large_screen_break_point'   => 992,
+            'remove_wpautop'             => '',
+            'uninstall_setting'          => '',
+            'enable_conversions'         => '',
+            'enable_conditionals'        => '',
+            'enable_duplicator'          => '',
+            'enable_splitter'            => '',
+        );
+
+        $settings = array();
+        foreach ( $available_keys as $option ) {
+            $settings[ $option ] = array_key_exists( $option, $stored_options )
+                ? $stored_options[ $option ]
+                : $defaults[ $option ];
+        }
+
+        $result = array(
+            'settings' => $settings,
+        );
+
+        if ( 'update' === $action ) {
+            $result['updated_option'] = $key;
         }
 
         return $result;

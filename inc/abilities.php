@@ -44,7 +44,7 @@ if (! function_exists('maxboxy_register_abilities') ) {
         // Register the ability to list all block patterns.
         wp_register_ability( 'maxboxy/panel-options', array(
             'label' => __( 'MaxBoxy - Get or Update MaxBoxy Panel Options', 'maxboxy' ),
-            'description' => __( 'Read or update options for a specific FloatAny (float_any) or InjectAny (inject_any) panel. Provide panel_id. If panel_id is omitted, this ability lists accessible panel IDs and titles for both strains. Before updating an option, consult the official MaxBoxy documentation for its valid values: https://maxpressy.com/maxboxy/documentation/. The loading_options fields auto_loading, test_mode, and location accept only their documented values.', 'maxboxy' ),
+            'description' => __( 'Read or update options for a specific FloatAny (float_any) or InjectAny (inject_any) panel. Provide panel_id. If panel_id is omitted, this ability lists accessible panel IDs and titles for both strains. Before updating an option, consult the official MaxBoxy documentation for its valid values: https://maxpressy.com/maxboxy/documentation/. The loading_options fields auto_loading, test_mode, and location accept only their documented values. panel_roles depends on panel_type and post_type; rotator_* options are available only when panel_roles includes role-rotator.', 'maxboxy' ),
             'category' => 'maxboxy-ai-tools',
             'execute_callback' => 'maxboxy_ability_callback_get_maxboxy_panel_options',
             'permission_callback' => function( $input ) {
@@ -151,9 +151,16 @@ if (! function_exists('maxboxy_register_abilities') ) {
                         ],
                     ],
                     'post_type' => [ 'type' => 'string' ],
-                    'auto_loading' => [ 'type' => 'string' ],
-                    'location' => [ 'type' => 'string' ],
-                    'test_mode' => [ 'type' => 'string' ],
+                    'loading_options' => [
+                        'type'        => 'object',
+                        'description' => __( 'Update these fields using option_group "loading_options".', 'maxboxy' ),
+                        'properties'  => [
+                            'auto_loading' => [ 'type' => 'string' ],
+                            'location' => [ 'type' => 'string' ],
+                            'test_mode' => [ 'type' => 'string' ],
+                        ],
+                        'required' => [ 'auto_loading', 'location', 'test_mode' ],
+                    ],
 
                     'style_options' => [
                         'type' => 'object',
@@ -167,11 +174,15 @@ if (! function_exists('maxboxy_register_abilities') ) {
                             'box_align' => [ 'type' => 'string' ],
 
                             'panel_type' => [ 'type' => 'string' ],
-                            'panel_roles' => [ 'type' => 'array', 'items' => [ 'type' => 'string' ] ],
-                            'rotator_on' => [ 'type' => 'string' ],
-                            'rotator_off' => [ 'type' => 'string' ],
-                            'rotator_close_pause' => [ 'type' => 'string' ],
-                            'rotator_repeat' => [ 'type' => 'string' ],
+                            'panel_roles' => [
+                                'type' => 'array',
+                                'items' => [ 'type' => 'string' ],
+                                'description' => __( 'Allowed values depend on panel_type and post_type. For closer: FloatAny supports role-hidden, role-exit, role-banish, role-hoverer, and role-rotator; InjectAny supports the same set except role-exit. For toggler, both strains support role-rotator and role-igniter.', 'maxboxy' ),
+                            ],
+                            'rotator_on' => [ 'type' => 'string', 'description' => __( 'Returned and editable only when panel_roles includes role-rotator.', 'maxboxy' ) ],
+                            'rotator_off' => [ 'type' => 'string', 'description' => __( 'Returned and editable only when panel_roles includes role-rotator.', 'maxboxy' ) ],
+                            'rotator_close_pause' => [ 'type' => 'string', 'description' => __( 'Returned and editable only when panel_roles includes role-rotator.', 'maxboxy' ) ],
+                            'rotator_repeat' => [ 'type' => 'string', 'description' => __( 'Returned and editable only when panel_roles includes role-rotator.', 'maxboxy' ) ],
                             'panel_additional_lable' => [ 'type' => 'string' ],
                             'add_classes' => [ 'type' => 'string' ],
                             'panel_popup_bg' => [
@@ -576,6 +587,22 @@ if (! function_exists('maxboxy_ability_callback_get_maxboxy_panel_options') ) {
             return new WP_Error( 'maxboxy_invalid_action', __( 'Action must be "read" or "update".', 'maxboxy' ) );
         }
 
+        $get_allowed_panel_roles = static function( $panel_type, $post_type ) {
+            if ( 'toggler' === $panel_type ) {
+                return array( 'role-rotator', 'role-igniter' );
+            }
+
+            if ( 'closer' === $panel_type && 'float_any' === $post_type ) {
+                return array( 'role-hidden', 'role-exit', 'role-banish', 'role-hoverer', 'role-rotator' );
+            }
+
+            if ( 'closer' === $panel_type && 'inject_any' === $post_type ) {
+                return array( 'role-hidden', 'role-banish', 'role-hoverer', 'role-rotator' );
+            }
+
+            return array();
+        };
+
         if ( 'update' === $action ) {
             foreach ( array( 'option_group', 'option_key', 'option_value' ) as $required_input ) {
                 if ( ! array_key_exists( $required_input, $input ) ) {
@@ -645,10 +672,51 @@ if (! function_exists('maxboxy_ability_callback_get_maxboxy_panel_options') ) {
                     return new WP_Error( 'maxboxy_invalid_option_key', __( 'Only existing options in the selected group can be updated.', 'maxboxy' ) );
                 }
 
-                $stored['box_options'][ $key ] = $input['option_value'];
+                $new_value = $input['option_value'];
+                $current_options = $stored['box_options'];
+                $current_panel_type = isset( $current_options['panel_type'] ) && is_string( $current_options['panel_type'] )
+                    ? $current_options['panel_type']
+                    : '';
+                $allowed_roles = $get_allowed_panel_roles( $current_panel_type, $post_type );
+
+                if ( 'panel_type' === $key && ( ! is_string( $new_value ) || ! in_array( $new_value, array( 'closer', 'toggler' ), true ) ) ) {
+                    return new WP_Error( 'maxboxy_invalid_panel_type_value', __( 'The panel_type option accepts only "closer" or "toggler".', 'maxboxy' ) );
+                }
+
+                if ( 'panel_roles' === $key ) {
+                    if ( ! is_array( $new_value ) ) {
+                        return new WP_Error( 'maxboxy_invalid_panel_roles_value', __( 'The panel_roles option must be an array of valid role values for this panel type and post type.', 'maxboxy' ) );
+                    }
+
+                    foreach ( $new_value as $role ) {
+                        if ( ! is_string( $role ) || ! in_array( $role, $allowed_roles, true ) ) {
+                            return new WP_Error( 'maxboxy_invalid_panel_roles_value', __( 'One or more panel_roles values are not allowed for this panel type and post type.', 'maxboxy' ) );
+                        }
+                    }
+
+                    $new_value = array_values( array_unique( $new_value ) );
+                }
+
+                if ( str_starts_with( $key, 'rotator_' ) ) {
+                    $current_roles = isset( $current_options['panel_roles'] ) && is_array( $current_options['panel_roles'] )
+                        ? $current_options['panel_roles']
+                        : array();
+                    $current_roles = array_filter(
+                        $current_roles,
+                        static function( $role ) use ( $allowed_roles ) {
+                            return is_string( $role ) && in_array( $role, $allowed_roles, true );
+                        }
+                    );
+
+                    if ( ! in_array( 'role-rotator', $current_roles, true ) ) {
+                        return new WP_Error( 'maxboxy_rotator_role_required', __( 'Rotator options can be updated only when panel_roles includes "role-rotator".', 'maxboxy' ) );
+                    }
+                }
+
+                $stored['box_options'][ $key ] = $new_value;
                 if ( false === update_post_meta( $id, $meta_key, $stored ) ) {
                     $latest = get_post_meta( $id, $meta_key, true );
-                    if ( ! is_array( $latest ) || ! isset( $latest['box_options'] ) || ! is_array( $latest['box_options'] ) || ! array_key_exists( $key, $latest['box_options'] ) || $latest['box_options'][ $key ] !== $input['option_value'] ) {
+                    if ( ! is_array( $latest ) || ! isset( $latest['box_options'] ) || ! is_array( $latest['box_options'] ) || ! array_key_exists( $key, $latest['box_options'] ) || $latest['box_options'][ $key ] !== $new_value ) {
                         return new WP_Error( 'maxboxy_option_update_failed', __( 'The panel option could not be updated.', 'maxboxy' ) );
                     }
                 }
@@ -668,12 +736,42 @@ if (! function_exists('maxboxy_ability_callback_get_maxboxy_panel_options') ) {
         $conversion_options = is_array( $conversion_meta ) && isset( $conversion_meta['box_options'] ) && is_array( $conversion_meta['box_options'] ) ? $conversion_meta['box_options'] : array();
         $conditional_options = is_array( $conditional_meta ) && isset( $conditional_meta['box_options'] ) && is_array( $conditional_meta['box_options'] ) ? $conditional_meta['box_options'] : array();
 
+        $style_options = $panel_options['box_options'];
+        $current_panel_type = isset( $style_options['panel_type'] ) && is_string( $style_options['panel_type'] )
+            ? $style_options['panel_type']
+            : '';
+        $allowed_roles = $get_allowed_panel_roles( $current_panel_type, $post_type );
+        if ( array_key_exists( 'panel_roles', $style_options ) ) {
+            $panel_roles = is_array( $style_options['panel_roles'] ) ? $style_options['panel_roles'] : array();
+            $style_options['panel_roles'] = array_values(
+                array_filter(
+                    $panel_roles,
+                    static function( $role ) use ( $allowed_roles ) {
+                        return is_string( $role ) && in_array( $role, $allowed_roles, true );
+                    }
+                )
+            );
+        }
+
+        $active_roles = isset( $style_options['panel_roles'] ) && is_array( $style_options['panel_roles'] )
+            ? $style_options['panel_roles']
+            : array();
+        if ( ! in_array( 'role-rotator', $active_roles, true ) ) {
+            foreach ( array_keys( $style_options ) as $option_key ) {
+                if ( is_string( $option_key ) && str_starts_with( $option_key, 'rotator_' ) ) {
+                    unset( $style_options[ $option_key ] );
+                }
+            }
+        }
+
         $result = array(
             'post_type' => $post_type,
-            'auto_loading' => get_post_meta( $id, 'auto_loading', true ),
-            'location' => get_post_meta( $id, 'location', true ),
-            'test_mode' => get_post_meta( $id, 'test_mode', true ),
-            'style_options' => $panel_options['box_options'],
+            'loading_options' => array(
+                'auto_loading' => get_post_meta( $id, 'auto_loading', true ),
+                'location' => get_post_meta( $id, 'location', true ),
+                'test_mode' => get_post_meta( $id, 'test_mode', true ),
+            ),
+            'style_options' => $style_options,
             'conversion_options' => $conversion_options,
             'conditional_options' => $conditional_options,
         );

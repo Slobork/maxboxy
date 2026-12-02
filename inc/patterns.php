@@ -95,7 +95,7 @@ if (! defined('ABSPATH')) {
             // Contact 1
             $contact_cceitc_content = [
                 'title'         => esc_html__('Common Contact elements in two columns', 'maxboxy'),
-                'description'   => esc_html__('A simple contact section with two columns', 'maxboxy'),
+                'description'   => esc_html__('Use this pattern to help visitors contact the business and find its location or social channels. It combines grouped content, columns, paragraphs, social links and a form or embed shortcode.', 'maxboxy'),
                 'keywords'      => ['contact', 'contact us'],
                 'content'       => '<!-- wp:group {"style":{"spacing":{"padding":{"bottom":"3rem","top":"2em"}},"elements":{"link":{"color":{"text":"var:preset|color|black"}}}},"backgroundColor":"light-green-cyan","textColor":"black","layout":{"type":"constrained"}} -->
                 <div class="wp-block-group has-black-color has-light-green-cyan-background-color has-text-color has-background has-link-color" style="padding-top:2em;padding-bottom:3rem"><!-- wp:columns {"align":"wide"} -->
@@ -162,6 +162,7 @@ if (! defined('ABSPATH')) {
             // Contact 2
             $contact_cceitc_2_content = [
                 'title'         => esc_html__('Common contact elements in a columns block (Vertical)', 'maxboxy'),
+                'description'   => esc_html__('Use this pattern to help visitors contact the business and find its location or social channels. It combines grouped content, columns, paragraphs, social links and a form or embed shortcode.', 'maxboxy'),
                 'keywords'      => ['contact', 'contact us'],
                 'content'       => '<!-- wp:group {"style":{"spacing":{"padding":{"bottom":"3rem","top":"2em"}},"elements":{"link":{"color":{"text":"var:preset|color|black"}}}},"backgroundColor":"pale-cyan-blue","textColor":"black","layout":{"type":"constrained"}} -->
                 <div class="wp-block-group has-black-color has-pale-cyan-blue-background-color has-text-color has-background has-link-color" style="padding-top:2em;padding-bottom:3rem"><!-- wp:columns {"align":"wide"} -->
@@ -221,6 +222,7 @@ if (! defined('ABSPATH')) {
             register_block_pattern(
                 'maxboxy/contact-cfwsi', [
                 'title' => esc_html__('Contact form with social icons', 'maxboxy'),
+                'description'   => esc_html__('Use this pattern to help visitors contact the business and find its location or social channels. It combines grouped content, paragraphs, social links and a form or embed shortcode.', 'maxboxy'),
                 'keywords'      => ['contact', 'contact us'],
                 'categories'    => ['maxboxy-contact'],
 
@@ -270,6 +272,7 @@ if (! defined('ABSPATH')) {
             register_block_pattern(
                 'maxboxy/contact-cfegmpeasi', [
                 'title'         => esc_html__('Contact form + embed google map + phone + email + address + social icons', 'maxboxy'),
+                'description'   => esc_html__('Use this pattern to help visitors contact the business and find its location or social channels. It combines grouped content, paragraphs, social links, a form or embed shortcode and custom HTML embeds.', 'maxboxy'),
                 'keywords'      => ['contact', 'contact us'],
                 'categories'    => ['maxboxy-contact'],
                 'content'       => '<!-- wp:group {"style":{"background":{"gradient":"linear-gradient(135deg,rgb(77,77,230) 0%,rgb(219,232,255) 100%)"},"elements":{"link":{"color":{"text":"#4000ff"}}},"spacing":{"padding":{"top":"2em","bottom":"2em"}}},"textColor":"black"} -->
@@ -352,6 +355,7 @@ if (! defined('ABSPATH')) {
             register_block_pattern(
                 'maxboxy/contact-cfsiiacb', [
                 'title'         => esc_html__('Contact form placeholder + social icons (in a cover block)', 'maxboxy'),
+                'description'   => esc_html__('Use this pattern to help visitors contact the business and find its location or social channels. It combines a cover section, paragraphs, social links and a form or embed shortcode.', 'maxboxy'),
                 'keywords'      => ['contact', 'contact us'],
                 'categories'    => ['maxboxy-contact'],
                 'content'       => '<!-- wp:cover {"overlayColor":"vivid-cyan-blue","isUserOverlayColor":true,"minHeight":300,"isDark":false,"style":{"spacing":{"padding":{"top":"2em","bottom":"2em"}}},"layout":{"type":"constrained"}} -->
@@ -389,6 +393,7 @@ if (! defined('ABSPATH')) {
             register_block_pattern(
                 'maxboxy/cookies-1', [
                 'title'         => esc_html__('Common cookies notice group', 'maxboxy'),
+                'description'   => esc_html__('Use this pattern to present a cookie or privacy notice and give visitors a clear response action. It combines headings, paragraphs and buttons.', 'maxboxy'),
                 'keywords'      => ['gdpr', 'cookies'],
                 'categories'    => ['maxboxy-cookies'],
                 'content'       => "<!-- wp:heading {\"textAlign\":\"center\",\"level\":3} -->
@@ -411,6 +416,7 @@ if (! defined('ABSPATH')) {
             register_block_pattern(
                 'maxboxy/cookies-2', [
                 'title'         => esc_html__('Grouped: Common cookies notice placeholders', 'maxboxy'),
+                'description'   => esc_html__('Use this pattern to present a cookie or privacy notice and give visitors a clear response action. It combines grouped content and reusable pattern sections.', 'maxboxy'),
                 'keywords'      => ['gdpr', 'cookies'],
                 'categories'    => ['maxboxy-cookies'],
                 'content'       => '<!-- wp:group {"style":{"color":{"background":"#d3a3ff"}},"layout":{"type":"constrained"}} -->
@@ -425,6 +431,7 @@ if (! defined('ABSPATH')) {
             register_block_pattern(
                 'maxboxy/cookies-3', [
                 'title'         => esc_html__('2 columns - notice and a button', 'maxboxy'),
+                'description'   => esc_html__('Use this pattern to present a cookie or privacy notice and give visitors a clear response action. It combines columns, paragraphs and buttons.', 'maxboxy'),
                 'keywords'      => ['gdpr', 'cookies'],
                 'categories'    => ['maxboxy-cookies'],
                 'content'       => "<!-- wp:columns -->
@@ -448,6 +455,7 @@ if (! defined('ABSPATH')) {
             // Cookies - 4
             $cookies_2cbg_content = [
                 'title'         => esc_html__('Cookies - 2 columns - notice and a button, with a background color', 'maxboxy'),
+                'description'   => esc_html__('Use this pattern to present a cookie or privacy notice and give visitors a clear response action. It combines columns, paragraphs and buttons.', 'maxboxy'),
                 'keywords'      => ['gdpr', 'cookies'],
                 'content'       => '<!-- wp:columns {"style":{"spacing":{"margin":{"top":"var:preset|spacing|default","bottom":"0"}},"elements":{"link":{"color":{"text":"#222222"}}},"color":{"text":"#222222"}},"backgroundColor":"luminous-vivid-amber"} -->
                 <div class="wp-block-columns has-luminous-vivid-amber-background-color has-text-color has-background has-link-color" style="color:#222222;margin-top:var(--wp--preset--spacing--default);margin-bottom:0"><!-- wp:column {"width":"75%"} -->
@@ -473,6 +481,7 @@ if (! defined('ABSPATH')) {
             register_block_pattern(
                 'maxboxy/cookies-5', [
                 'title'         => esc_html__('3 columns', 'maxboxy'),
+                'description'   => esc_html__('Use this pattern to organize supporting content into a clear, reusable page section. It combines columns, paragraphs and buttons.', 'maxboxy'),
                 'keywords'      => ['gdpr', 'cookies'],
                 'categories'    => ['maxboxy-cookies'],
                 'content'       => "<!-- wp:columns -->
@@ -502,6 +511,7 @@ if (! defined('ABSPATH')) {
             // Cookies - 6
             $cookies_6_content = [
                 'title'         => esc_html__('Cookies - 2 + 1 columns', 'maxboxy'),
+                'description'   => esc_html__('Use this pattern to present a cookie or privacy notice and give visitors a clear response action. It combines grouped content, columns, paragraphs, buttons and separators.', 'maxboxy'),
                 'keywords'      => ['gdpr', 'cookies'],
                 'content'       => '<!-- wp:group {"style":{"elements":{"link":{"color":{"text":"var:preset|color|black"}}}},"backgroundColor":"light-green-cyan","textColor":"black"} -->
                                 <div class="wp-block-group has-black-color has-light-green-cyan-background-color has-text-color has-background has-link-color"><!-- wp:columns -->
@@ -537,6 +547,7 @@ if (! defined('ABSPATH')) {
             register_block_pattern(
                 'maxboxy/cookies-7', [
                 'title'         => esc_html__('2 columns + large button', 'maxboxy'),
+                'description'   => esc_html__('Use this pattern to focus attention on a key message and guide visitors to take action. It combines columns, paragraphs and buttons.', 'maxboxy'),
                 'keywords'      => ['gdpr', 'cookies'],
                 'categories'    => ['maxboxy-cookies'],
                 'content'       => "<!-- wp:columns -->
@@ -565,6 +576,7 @@ if (! defined('ABSPATH')) {
             register_block_pattern(
                 'maxboxy/cookies-8', [
                 'title'         => esc_html__('In a Group: 2 columns + large button', 'maxboxy'),
+                'description'   => esc_html__('Use this pattern to focus attention on a key message and guide visitors to take action. It combines grouped content and reusable pattern sections.', 'maxboxy'),
                 'keywords'      => ['gdpr', 'cookies'],
                 'categories'    => ['maxboxy-cookies'],
                 'content'       => '<!-- wp:group {"style":{"color":{"background":"#66c7ff"}},"layout":{"type":"constrained"}} -->
@@ -584,6 +596,7 @@ if (! defined('ABSPATH')) {
             register_block_pattern(
                 'maxboxy/cta-cctae', [
                 'title'         => esc_html__('Common CTA elements', 'maxboxy'),
+                'description'   => esc_html__('Use this pattern to focus attention on a key message and guide visitors to take action. It combines paragraphs and buttons.', 'maxboxy'),
                 'keywords'      => ['CTA', 'call to action'],
                 'categories'    => ['maxboxy-cta'],
                 'content'       => '<!-- wp:paragraph {"style":{"typography":{"textAlign":"center","fontSize":"46px"}}} -->
@@ -610,6 +623,7 @@ if (! defined('ABSPATH')) {
             register_block_pattern(
                 'maxboxy/cta-cctaec', [
                 'title'         => esc_html__('Common CTA elements (in a cover block)', 'maxboxy'),
+                'description'   => esc_html__('Use this pattern to focus attention on a key message and guide visitors to take action. It combines a cover section and reusable pattern sections.', 'maxboxy'),
                 'keywords'      => ['CTA', 'call to action'],
                 'categories'    => ['maxboxy-cta'],
                 'content'       => '<!-- wp:cover {"isUserOverlayColor":true,"customGradient":"radial-gradient(rgb(10,165,255) 0%,rgb(9,60,150) 100%)","contentPosition":"top center","style":{"spacing":{"padding":{"top":"2em","bottom":"2em"}}},"layout":{"type":"default"}} -->
@@ -624,6 +638,7 @@ if (! defined('ABSPATH')) {
             register_block_pattern(
                 'maxboxy/cta-cctam2b', [
                 'title'         => esc_html__('Common CTA elements - Message and two buttons', 'maxboxy'),
+                'description'   => esc_html__('Use this pattern to focus attention on a key message and guide visitors to take action. It combines paragraphs and buttons.', 'maxboxy'),
                 'keywords'      => ['CTA', 'call to action'],
                 'categories'    => ['maxboxy-cta'],
                 'content'       => '<!-- wp:paragraph {"style":{"typography":{"textAlign":"center","fontSize":"34px"}},"textColor":"black"} -->
@@ -646,6 +661,7 @@ if (! defined('ABSPATH')) {
             register_block_pattern(
                 'maxboxy/cta-ctam2bc', [
                 'title'         => esc_html__('Message and two buttons with wrinkled background image', 'maxboxy'),
+                'description'   => esc_html__('Use this pattern to focus attention on a key message and guide visitors to take action. It combines a cover section, paragraphs and buttons.', 'maxboxy'),
                 'keywords'      => ['CTA', 'call to action'],
                 'categories'    => ['maxboxy-cta'],
                 'content'       => '<!-- wp:cover {"url":"' .esc_url(plugins_url('/library/img/bg-wrinkly.jpeg', __DIR__)) .'","dimRatio":50,"customOverlayColor":"#f6f0de","isUserOverlayColor":true,"contentPosition":"bottom center","isDark":false,"sizeSlug":"full","style":{"spacing":{"padding":{"top":"2em","bottom":"2em"}}},"layout":{"type":"constrained"}} -->
@@ -673,6 +689,7 @@ if (! defined('ABSPATH')) {
             // CTA 5
             $contact_cta_cmogb_content = [
                 'title'         => esc_html__('Ciber Monday offer (in a group block)', 'maxboxy'),
+                'description'   => esc_html__('Use this pattern to promote a time-sensitive offer and guide visitors toward redemption or purchase. It combines grouped content, paragraphs and buttons.', 'maxboxy'),
                 'keywords'      => ['CTA', 'call to action', 'Ciber Monday'],
                 'content'       => '<!-- wp:group {"style":{"border":{"radius":"100%"}},"gradient":"luminous-dusk"} -->
                 <div class="wp-block-group has-luminous-dusk-gradient-background has-background" style="border-radius:100%"><!-- wp:spacer {"height":"3vh"} -->
@@ -716,6 +733,7 @@ if (! defined('ABSPATH')) {
             register_block_pattern(
                 'maxboxy/cta-bfocwbiagio', [
                 'title'         => esc_html__('Black Friday offer (cover with background image and gradient in opacity)', 'maxboxy'),
+                'description'   => esc_html__('Use this pattern to promote a time-sensitive offer and guide visitors toward redemption or purchase. It combines a cover section, grouped content, paragraphs and buttons.', 'maxboxy'),
                 'keywords'      => ['CTA', 'call to action', 'Black Friday'],
                 'categories'    => ['maxboxy-cta'],
                 'content'       => "<!-- wp:cover {\"url\":\"" .esc_url(plugins_url('/library/img/bg-bottom-highlight.jpeg', __DIR__)) ."\",\"dimRatio\":60,\"gradient\":\"cool-to-warm-spectrum\",\"style\":{\"color\":{}}} -->
@@ -759,6 +777,7 @@ if (! defined('ABSPATH')) {
             // CTA 6
             $cta_cocwbi_content = [
                 'title'         => esc_html__('Christmas offer (cover with background image)', 'maxboxy'),
+                'description'   => esc_html__('Use this pattern to promote a time-sensitive offer and guide visitors toward redemption or purchase. It combines a cover section, grouped content, paragraphs and buttons.', 'maxboxy'),
                 'keywords'      => ['CTA', 'call to action', 'Christmass'],
                 'content'       => '<!-- wp:cover {"url":"' .esc_url(plugins_url('/library/img/bg-christmas-three.jpeg', __DIR__)) .'","dimRatio":10,"style":{"spacing":{"padding":{"top":"2em","bottom":"2em"}}},"layout":{"type":"constrained"}} -->
                 <div class="wp-block-cover" style="padding-top:2em;padding-bottom:2em"><img class="wp-block-cover__image-background" alt="" src="' .esc_url(plugins_url('/library/img/bg-christmas-three.jpeg', __DIR__)) .'" data-object-fit="cover"/><span aria-hidden="true" class="wp-block-cover__background has-background-dim-10 has-background-dim"></span><div class="wp-block-cover__inner-container"><!-- wp:paragraph {"placeholder":"Write title…","style":{"typography":{"textAlign":"center"}}} -->
@@ -794,6 +813,7 @@ if (! defined('ABSPATH')) {
             // CTA 7
             $cta_voiagbwb_content = [
                 'title'         => esc_html__('Valentine offer (in a group block with background)', 'maxboxy'),
+                'description'   => esc_html__('Use this pattern to promote a time-sensitive offer and guide visitors toward redemption or purchase. It combines grouped content, paragraphs and buttons.', 'maxboxy'),
                 'keywords'      => ['CTA', 'call to action', 'Christmass'],
                 'content'       => "<!-- wp:group {\"style\":{\"border\":{\"radius\":{\"topLeft\":\"0%\",\"topRight\":\"100%\",\"bottomLeft\":\"100%\",\"bottomRight\":\"100%\"}},\"color\":{\"gradient\":\"linear-gradient(140deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%)\"}}} -->
                 <div class=\"wp-block-group has-background\" style=\"border-top-left-radius:0%;border-top-right-radius:100%;border-bottom-left-radius:100%;border-bottom-right-radius:100%;background:linear-gradient(140deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%)\"><!-- wp:spacer {\"height\":\"3vh\"} -->
@@ -836,6 +856,7 @@ if (! defined('ABSPATH')) {
             // CTA 8
             $cta_cwawbiatced_content = [
                 'title'         => esc_html__('Cover with a wrinkly background image and two colums (Ebook download)', 'maxboxy'),
+                'description'   => esc_html__('Use this pattern to organize supporting content into a clear, reusable page section. It combines a cover section, columns, paragraphs, images and buttons.', 'maxboxy'),
                 'keywords'      => ['CTA', 'call to action', 'Christmass'],
                 'content'       => '<!-- wp:cover {"url":"' .esc_url(plugins_url('/library/img/bg-wrinkly.jpeg', __DIR__)) .'","dimRatio":50,"customOverlayColor":"#f6f0de","isUserOverlayColor":true,"contentPosition":"center center","isDark":false,"style":{"spacing":{"padding":{"top":"2em","bottom":"2em"}}}} -->
                 <div class="wp-block-cover is-light" style="padding-top:2em;padding-bottom:2em"><img class="wp-block-cover__image-background" alt="" src="' .esc_url(plugins_url('/library/img/bg-wrinkly.jpeg', __DIR__)) .'" data-object-fit="cover"/><span aria-hidden="true" class="wp-block-cover__background has-background-dim" style="background-color:#f6f0de"></span><div class="wp-block-cover__inner-container"><!-- wp:columns -->
@@ -878,6 +899,7 @@ if (! defined('ABSPATH')) {
 
             $info_i_content = [
                 'title'         => esc_html__('Info - i', 'maxboxy'),
+                'description'   => esc_html__('Use this pattern to draw attention to an informational, warning or status callout. It combines columns, paragraphs and custom HTML embeds.', 'maxboxy'),
                 'keywords'      => ['info box', 'info'],
                 'content'       => '<!-- wp:columns {"style":{"spacing":{"padding":{"top":"20px","bottom":"20px","left":"20px","right":"20px"}},"border":{"top":{"width":"4px"}},"color":{"background":"#e6eff9","text":"#0d0deb"},"elements":{"link":{"color":{"text":"#0d0deb"}}}}} -->
                 <div class="wp-block-columns has-text-color has-background has-link-color" style="border-top-width:4px;color:#0d0deb;background-color:#e6eff9;padding-top:20px;padding-right:20px;padding-bottom:20px;padding-left:20px"><!-- wp:column {"width":"8%","layout":{"type":"constrained"}} -->
@@ -907,6 +929,7 @@ if (! defined('ABSPATH')) {
             register_block_pattern(
                 'maxboxy/infobox-info-pin', [
                 'title'         => esc_html__('Info - Pin', 'maxboxy'),
+                'description'   => esc_html__('Use this pattern to draw attention to an informational, warning or status callout. It combines columns, paragraphs and custom HTML embeds.', 'maxboxy'),
                 'keywords'      => ['info box', 'info', 'pin'],
                 'categories'    => ['maxboxy-infoboxes'],
                 'content'       => '<!-- wp:columns {"style":{"spacing":{"padding":{"top":"20px","bottom":"20px","left":"20px","right":"20px"}},"border":{"top":{"width":"4px"}},"color":{"background":"#e6eff9","text":"#0d0deb"},"elements":{"link":{"color":{"text":"#0d0deb"}}}}} -->
@@ -929,6 +952,7 @@ if (! defined('ABSPATH')) {
             register_block_pattern(
                 'maxboxy/infobox-info-flag', [
                 'title'         => esc_html__('Info - Flag', 'maxboxy'),
+                'description'   => esc_html__('Use this pattern to draw attention to an informational, warning or status callout. It combines columns, paragraphs and custom HTML embeds.', 'maxboxy'),
                 'keywords'      => ['info box', 'info', 'flag'],
                 'categories'    => ['maxboxy-infoboxes'],
                 'content'       => '<!-- wp:columns {"style":{"spacing":{"padding":{"top":"20px","bottom":"20px","left":"20px","right":"20px"}},"border":{"top":{"width":"4px"}},"color":{"background":"#e6eff9","text":"#0d0deb"},"elements":{"link":{"color":{"text":"#0d0deb"}}}}} -->
@@ -950,6 +974,7 @@ if (! defined('ABSPATH')) {
             // green box 1
             $info_bulb_content = [
                 'title'         => esc_html__('Info - Bulb on', 'maxboxy'),
+                'description'   => esc_html__('Use this pattern to draw attention to an informational, warning or status callout. It combines columns, paragraphs and custom HTML embeds.', 'maxboxy'),
                 'keywords'      => ['info box', 'success', 'bulb'],
                 'content'       => '<!-- wp:columns {"style":{"spacing":{"padding":{"top":"20px","bottom":"20px","left":"20px","right":"20px"}},"border":{"top":{"width":"4px"},"right":{},"bottom":{},"left":{}},"color":{"background":"#e0ffec","text":"#38b265"},"elements":{"link":{"color":{"text":"#38b265"}}}}} -->
                 <div class="wp-block-columns has-text-color has-background has-link-color" style="border-top-width:4px;color:#38b265;background-color:#e0ffec;padding-top:20px;padding-right:20px;padding-bottom:20px;padding-left:20px"><!-- wp:column {"width":"8%","layout":{"type":"constrained"}} -->
@@ -973,6 +998,7 @@ if (! defined('ABSPATH')) {
             register_block_pattern(
                 'maxboxy/infobox-info-bell', [
                 'title'         => esc_html__('Info - Bell', 'maxboxy'),
+                'description'   => esc_html__('Use this pattern to draw attention to an informational, warning or status callout. It combines columns, paragraphs and custom HTML embeds.', 'maxboxy'),
                 'keywords'      => ['info box', 'success', 'bell'],
                 'categories'    => ['maxboxy-infoboxes'],
                 'content'       => '<!-- wp:columns {"style":{"spacing":{"padding":{"top":"20px","bottom":"20px","left":"20px","right":"20px"}},"border":{"top":{"width":"4px"},"right":{},"bottom":{},"left":{}},"color":{"background":"#e0ffec","text":"#38b265"},"elements":{"link":{"color":{"text":"#38b265"}}}}} -->
@@ -995,6 +1021,7 @@ if (! defined('ABSPATH')) {
             register_block_pattern(
                 'maxboxy/infobox-info-thumbup', [
                 'title'         => esc_html__('Info - Thumb up', 'maxboxy'),
+                'description'   => esc_html__('Use this pattern to draw attention to an informational, warning or status callout. It combines columns, paragraphs and custom HTML embeds.', 'maxboxy'),
                 'keywords'      => ['info box', 'success', 'thumb'],
                 'categories'    => ['maxboxy-infoboxes'],
                 'content'       => '<!-- wp:columns {"style":{"spacing":{"padding":{"top":"20px","bottom":"20px","left":"20px","right":"20px"}},"border":{"top":{"width":"4px"},"right":{},"bottom":{},"left":{}},"color":{"background":"#e0ffec","text":"#38b265"},"elements":{"link":{"color":{"text":"#38b265"}}}}} -->
@@ -1016,6 +1043,7 @@ if (! defined('ABSPATH')) {
             // warning box 1
             $info_warning_exclamation_content = [
                 'title'         => esc_html__('Warning - Exclamation mark', 'maxboxy'),
+                'description'   => esc_html__('Use this pattern to draw attention to an informational, warning or status callout. It combines columns, paragraphs and custom HTML embeds.', 'maxboxy'),
                 'keywords'      => ['info box', 'warning', 'exclamation mark'],
                 'content'       => '<!-- wp:columns {"style":{"spacing":{"padding":{"top":"20px","bottom":"20px","left":"20px","right":"20px"}},"border":{"top":{"width":"4px"},"right":{},"bottom":{},"left":{}},"color":{"background":"#fef8ee","text":"#f0b849"},"elements":{"link":{"color":{"text":"#f0b849"}}}}} -->
                 <div class="wp-block-columns has-text-color has-background has-link-color" style="border-top-width:4px;color:#f0b849;background-color:#fef8ee;padding-top:20px;padding-right:20px;padding-bottom:20px;padding-left:20px"><!-- wp:column {"width":"8%","layout":{"type":"constrained"}} -->
@@ -1038,6 +1066,7 @@ if (! defined('ABSPATH')) {
             register_block_pattern(
                 'maxboxy/infobox-warning-bulb-off', [
                 'title'         => esc_html__('Warning -Bulb off', 'maxboxy'),
+                'description'   => esc_html__('Use this pattern to draw attention to an informational, warning or status callout. It combines columns, paragraphs and custom HTML embeds.', 'maxboxy'),
                 'keywords'      => ['info box', 'warning', 'bulb'],
                 'categories'    => ['maxboxy-infoboxes'],
                 'content'       => '<!-- wp:columns {"style":{"spacing":{"padding":{"top":"20px","bottom":"20px","left":"20px","right":"20px"}},"border":{"top":{"width":"4px"},"right":{},"bottom":{},"left":{}},"color":{"background":"#fef8ee","text":"#f0b849"},"elements":{"link":{"color":{"text":"#f0b849"}}}}} -->
@@ -1060,6 +1089,7 @@ if (! defined('ABSPATH')) {
             register_block_pattern(
                 'maxboxy/infobox-warning-star', [
                 'title'         => esc_html__('Orange box - Star', 'maxboxy'),
+                'description'   => esc_html__('Use this pattern to draw attention to an informational, warning or status callout. It combines columns, paragraphs and custom HTML embeds.', 'maxboxy'),
                 'keywords'      => ['info box', 'warning', 'star'],
                 'categories'    => ['maxboxy-infoboxes'],
                 'content'       => '<!-- wp:columns {"style":{"spacing":{"padding":{"top":"20px","bottom":"20px","left":"20px","right":"20px"}},"border":{"top":{"width":"4px"},"right":{},"bottom":{},"left":{}},"color":{"background":"#fef8ee","text":"#f0b849"},"elements":{"link":{"color":{"text":"#f0b849"}}}}} -->
@@ -1081,6 +1111,7 @@ if (! defined('ABSPATH')) {
             // danger box 1
             $info_danger_stop_content = [
                 'title'         => esc_html__('Danger - Stop', 'maxboxy'),
+                'description'   => esc_html__('Use this pattern to draw attention to an informational, warning or status callout. It combines columns, paragraphs and custom HTML embeds.', 'maxboxy'),
                 'keywords'      => ['info box', 'danger', 'stop'],
                 'content'       => '<!-- wp:columns {"style":{"spacing":{"padding":{"top":"20px","bottom":"20px","left":"20px","right":"20px"}},"color":{"background":"#f7e9ed","text":"#eb0d16"},"elements":{"link":{"color":{"text":"#eb0d16"}}},"border":{"top":{"width":"4px"}}}} -->
                 <div class="wp-block-columns has-text-color has-background has-link-color" style="border-top-width:4px;color:#eb0d16;background-color:#f7e9ed;padding-top:20px;padding-right:20px;padding-bottom:20px;padding-left:20px"><!-- wp:column {"width":"8%","layout":{"type":"constrained"}} -->
@@ -1104,6 +1135,7 @@ if (! defined('ABSPATH')) {
             register_block_pattern(
                 'maxboxy/infobox-danger-close', [
                 'title'         => esc_html__('Danger - Close', 'maxboxy'),
+                'description'   => esc_html__('Use this pattern to draw attention to an informational, warning or status callout. It combines columns, paragraphs and custom HTML embeds.', 'maxboxy'),
                 'keywords'      => ['info box', 'danger', 'close'],
                 'categories'    => ['maxboxy-infoboxes'],
                 'content'       => '<!-- wp:columns {"style":{"spacing":{"padding":{"top":"20px","bottom":"20px","left":"20px","right":"20px"}},"color":{"background":"#f7e9ed","text":"#eb0d16"},"elements":{"link":{"color":{"text":"#eb0d16"}}},"border":{"top":{"width":"4px"}}}} -->
@@ -1126,6 +1158,7 @@ if (! defined('ABSPATH')) {
             register_block_pattern(
                 'maxboxy/infobox-danger-shield', [
                 'title'         => esc_html__('Danger - Shield', 'maxboxy'),
+                'description'   => esc_html__('Use this pattern to draw attention to an informational, warning or status callout. It combines columns, paragraphs and custom HTML embeds.', 'maxboxy'),
                 'keywords'      => ['info box', 'danger', 'shield'],
                 'categories'    => ['maxboxy-infoboxes'],
                 'content'       => '<!-- wp:columns {"style":{"spacing":{"padding":{"top":"20px","bottom":"20px","left":"20px","right":"20px"}},"color":{"background":"#f7e9ed","text":"#eb0d16"},"elements":{"link":{"color":{"text":"#eb0d16"}}},"border":{"top":{"width":"4px"}}}} -->
@@ -1153,6 +1186,7 @@ if (! defined('ABSPATH')) {
             register_block_pattern(
                 'maxboxy/media-cmgycati', [
                 'title'         => esc_html__('Common media group (e.g. youtube code and text intro', 'maxboxy'),
+                'description'   => esc_html__('Use this pattern to present embedded media with context and a related next step. It combines grouped content, headings, paragraphs and custom HTML embeds.', 'maxboxy'),
                 'keywords'      => ['media', 'video', 'html'],
                 'categories'    => ['maxboxy-media'],
                 'content'       => '<!-- wp:group {"layout":{"type":"constrained"}} -->
@@ -1173,6 +1207,7 @@ if (! defined('ABSPATH')) {
             register_block_pattern(
                 'maxboxy/media-emycatiwbc', [
                 'title'         => esc_html__('Embed media (e.g. youtube code) and text intro (in a cover block)', 'maxboxy'),
+                'description'   => esc_html__('Use this pattern to present embedded media with context and a related next step. It combines a cover section and reusable pattern sections.', 'maxboxy'),
                 'keywords'      => ['media', 'video', 'html'],
                 'categories'    => ['maxboxy-media'],
                 'content'       => '<!-- wp:cover {"isUserOverlayColor":true,"customGradient":"radial-gradient(rgb(10,165,255) 0%,rgb(9,60,150) 100%)","contentPosition":"top center","style":{"spacing":{"padding":{"top":"1.75em","bottom":"1.75em","left":"1.75em","right":"1.75em"}}},"layout":{"type":"default"}} -->
@@ -1186,6 +1221,7 @@ if (! defined('ABSPATH')) {
             // media 3
             $media_eyvabctaiacb_content = [
                 'title'         => esc_html__('Example youtube video and a button call to action (in a cover block)', 'maxboxy'),
+                'description'   => esc_html__('Use this pattern to present embedded media with context and a related next step. It combines a cover section, grouped content, paragraphs, buttons and custom HTML embeds.', 'maxboxy'),
                 'keywords'      => ['media', 'video', 'html'],
                 'content'       => '<!-- wp:cover {"customGradient":"linear-gradient(0deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%)","isDark":false,"layout":{"type":"constrained"}} -->
                 <div class="wp-block-cover is-light"><span aria-hidden="true" class="wp-block-cover__background has-background-dim-100 has-background-dim has-background-gradient" style="background:linear-gradient(0deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%)"></span><div class="wp-block-cover__inner-container"><!-- wp:group -->
@@ -1226,6 +1262,7 @@ if (! defined('ABSPATH')) {
             register_block_pattern(
                 'maxboxy/signup-cng', [
                 'title'         => esc_html__('Common newsletter group', 'maxboxy'),
+                'description'   => esc_html__('Use this pattern to collect newsletter subscriptions or account registrations. It combines grouped content, headings, paragraphs and custom HTML embeds.', 'maxboxy'),
                 'keywords'      => ['Signup'],
                 'categories'    => ['maxboxy-signups'],
                 'content'       => '<!-- wp:group {"layout":{"type":"constrained"}} -->
@@ -1250,6 +1287,7 @@ if (! defined('ABSPATH')) {
             register_block_pattern(
                 'maxboxy/signup-iacb', [
                 'title'         => esc_html__('Common newsletter elements - in a cover block', 'maxboxy'),
+                'description'   => esc_html__('Use this pattern to collect newsletter subscriptions or account registrations. It combines a cover section, grouped content, headings, paragraphs and custom HTML embeds.', 'maxboxy'),
                 'keywords'      => ['Signup'],
                 'categories'    => ['maxboxy-signups'],
                 'content'       => '<!-- wp:cover {"customOverlayColor":"#4fb0e8","isUserOverlayColor":true,"isDark":false,"metadata":{"categories":["maxboxy-signups"],"patternName":"maxboxy/signup-iacb","name":"Common newsletter elements - in a cover block"},"className":"is-light","style":{"spacing":{"padding":{"top":"2em","bottom":"2em"}}}} -->
@@ -1284,6 +1322,7 @@ if (! defined('ABSPATH')) {
             register_block_pattern(
                 'maxboxy/signup-iacbwai', [
                 'title'         => esc_html__('Common newsletter elements - in a cover block with an image', 'maxboxy'),
+                'description'   => esc_html__('Use this pattern to collect newsletter subscriptions or account registrations. It combines a cover section, grouped content, headings, paragraphs, images and custom HTML embeds.', 'maxboxy'),
                 'keywords'      => ['Signup'],
                 'categories'    => ['maxboxy-signups'],
                 'content'       => '<!-- wp:cover {"customOverlayColor":"#4fb0e8","isUserOverlayColor":true,"isDark":false,"metadata":{"categories":["maxboxy-signups"],"patternName":"maxboxy/signup-iacbwai","name":"Common newsletter elements - in a cover block with an image"}} -->
@@ -1313,6 +1352,7 @@ if (! defined('ABSPATH')) {
             // Signup 4
             $signup_spiacbwaiar_content = [
                 'title'         => esc_html__('Signup placeholder in a cover block with an image aside (right)', 'maxboxy'),
+                'description'   => esc_html__('Use this pattern to collect newsletter subscriptions or account registrations. It combines a cover section, columns, headings, paragraphs, images and custom HTML embeds.', 'maxboxy'),
                 'keywords'      => ['Signup, news'],
                 'content'       => '<!-- wp:cover {"customGradient":"linear-gradient(90deg,rgb(219,219,255) 0%,rgb(9,60,150) 100%)","isDark":false,"layout":{"type":"constrained"}} -->
                 <div class="wp-block-cover is-light"><span aria-hidden="true" class="wp-block-cover__background has-background-dim-100 has-background-dim has-background-gradient" style="background:linear-gradient(90deg,rgb(219,219,255) 0%,rgb(9,60,150) 100%)"></span><div class="wp-block-cover__inner-container"><!-- wp:columns {"align":"full"} -->
@@ -1348,6 +1388,7 @@ if (! defined('ABSPATH')) {
             register_block_pattern(
                 'maxboxy/signup-spiacbwaial', [
                 'title'         => esc_html__('Signup placeholder in a cover block with an image aside (left)', 'maxboxy'),
+                'description'   => esc_html__('Use this pattern to collect newsletter subscriptions or account registrations. It combines a cover section, columns, headings, paragraphs, images and custom HTML embeds.', 'maxboxy'),
                 'keywords'      => ['Signup, news'],
                 'categories'    => ['maxboxy-signups'],
                 'content'       => '<!-- wp:cover {"customOverlayColor":"#0b6ab7","isUserOverlayColor":true,"className":"fany-mt0 fany-mb0"} -->

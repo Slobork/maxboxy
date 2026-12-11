@@ -97,7 +97,7 @@ After activating the plugin, in your WordPress Dashboard find the section "MaxBo
 = 1.2.2 - 2026-05-22 =
 * Changed the label from the Panel to Strain in the Sidebar Menu
 * Code adjustment for the upcoming Pro version
-* Compatibility with the WP 7.0
+* Compatibility with the WP 7.0 
 
 = 1.2.1 - 2025-12-07 =
 * Pattern improvement: Improve spacing on the contact groups with bg

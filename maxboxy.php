@@ -7,7 +7,7 @@
  * @author   MaxPressy <webmaster@maxpressy.com>
  * @license  GPL v2 or later
  * @link     maxpressy.com
- * 
+ *
  * @wordpress-plugin
  * Plugin Name:         MaxBoxy
  * Description:         Make Conversion Boxes, Popups, Floats and Inject Any Content in a WorsPress way!

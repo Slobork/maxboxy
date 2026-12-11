@@ -1,24 +1,27 @@
 <?php
 /**
- * Plugin Name:         MaxBoxy
- * Description:         Make Conversion Boxes, Popups, Floats and Inject Any Content in a WorsPress way!
- *
- * PHP version  8.0
+ * MaxBoxy
  *
  * @category Conversion
  * @package  MaxBoxy
  * @author   MaxPressy <webmaster@maxpressy.com>
  * @license  GPL v2 or later
  * @link     maxpressy.com
+ * 
+ * @wordpress-plugin
+ * Plugin Name:         MaxBoxy
+ * Description:         Make Conversion Boxes, Popups, Floats and Inject Any Content in a WorsPress way!
+ * Plugin URI:          https://maxpressy.com/maxboxy/wordpress-floating-content-box-plugin-injection/
+ * Version:             1.2.3
+ * Requires at least:   6.7
+ * Requires PHP:        8.0
  *
  * Author:              MaxPressy
  * Author URI:          https://maxpressy.com
  * License:             GPL v2 or later
  * License URI:         https://www.gnu.org/licenses/gpl-2.0.html
- * Version:             1.2.2
  * Text Domain:         maxboxy
  * Domain Path:         /languages
- * Requires at least:   6.7
  */
 
 if (! defined('ABSPATH') ) {

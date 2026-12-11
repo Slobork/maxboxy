@@ -1,10 +1,10 @@
 === MaxBoxy: Make WordPress Floating Content, Popup, Alert Bar ===
 Contributors: MaxPressy
 Tags: popup, notifications, floating content, alerts, content box
-Tested up to: 7.0
-Stable tag: 1.2.2
-Requires at least: 6.7
-Requires PHP: 7.4
+Stable tag: 1.2.3
+Tested up to: 7.2
+Requires at least: 7.0
+Requires PHP: 8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -86,6 +86,14 @@ After activating the plugin, in your WordPress Dashboard find the section "MaxBo
 
 
 == Changelog ==
+= 1.2.3 - 2026-12-11 =
+* Redirect to plugin settings page on the plugin activation
+* Minimum PHP version set to 8.0
+* Remove the screen size control option - disabling on small/large screens (WordPress natively has this option, now)
+* Small code cleaning and commenting
+* Patterns - general update and better description
+* New: Abilities configuration (for the AI usage over the MCP)
+
 = 1.2.2 - 2026-05-22 =
 * Changed the label from the Panel to Strain in the Sidebar Menu
 * Code adjustment for the upcoming Pro version

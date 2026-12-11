@@ -11,27 +11,17 @@ if (! defined('ABSPATH')) {
 if (! class_exists('Max_Boxy')) {
 
         add_action('init', array( 'Max_Boxy', 'textdomain' ));
-        
         add_action('init', array( 'Max_Boxy', 'remove_wpautop' ));
-
         add_action('wp_enqueue_scripts', array( 'Max_Boxy', 'scripts_and_styles' ));
-
+        add_action('enqueue_block_editor_assets', array( 'Max_Boxy', 'enqueue_block_variations' ));
         add_action('admin_notices', array( 'Max_Boxy', 'admin_notices' ));
-
         add_action('admin_menu', array( 'Max_Boxy', 'admin_menu' ));
-
         add_action('init', array( 'Max_Boxy', 'set_post_type_inject_any' ));
-
         add_action('init', array( 'Max_Boxy', 'set_post_type_float_any' ));
-
         add_action('init', array( 'Max_Boxy', 'set_taxonomies' ));
-
         add_action('wp_head', array( 'Max_Boxy', 'loop_injectany_head' ));
-
         add_action('wp_body_open', array( 'Max_Boxy', 'loop_injectany_top' ));
-
         add_action('wp_footer', array( 'Max_Boxy', 'loop_injectany_bottom' ));
-
         add_action('wp_footer', array( 'Max_Boxy', 'loop_floatany' ));
 
 
@@ -186,6 +176,30 @@ if (! class_exists('Max_Boxy')) {
 
 
         /**
+         * Enqueue for Block variations.
+         *
+         * @return void Enqueueing assets.
+         */
+        // phpcs:ignore
+        public static function enqueue_block_variations()
+        {
+
+            $enable_functional_buttons  = isset(get_option('_maxboxy_options')[ 'enable_functional_buttons' ])
+                                        ?       get_option('_maxboxy_options')[ 'enable_functional_buttons' ] : '';
+
+            if (!empty($enable_functional_buttons)) {
+                wp_enqueue_script(
+                    'maxboxy-block-variations-buttons',
+                    plugin_dir_url(__DIR__) .'library/js/min/variations-buttons.js',
+                    array( 'wp-blocks', 'wp-dom-ready', 'wp-edit-post' ),
+                    MAXBOXY_VERSION,
+                    array('strategy' => 'defer')
+                );
+            }
+        }
+
+
+        /**
          * License not active notice.
          *
          * @return string.
@@ -195,7 +209,7 @@ if (! class_exists('Max_Boxy')) {
         {
 
             $_escaped_message =  '<p>' .esc_html__('Please do activate your MaxBoxy Pro license ', 'maxboxy') .'<a href="' .esc_url(admin_url('admin.php?page=maxboxy-licenses')) .'" target="_self">' .__('here', 'maxboxy') .'</a>'
-            .esc_html__(' to gain access to premium features. Most likely you see this message because your license has expired or you deactivated it. Important: Saving the options without the license active will cause in losing the previously saved premium settings.', 'maxboxy') .'</p>';
+            .esc_html__(' to gain access to premium features. Most likely you see this message because your license has expired or you deactivated it. Important: Saving the options without the active license will lead to losing the previously saved premium settings.', 'maxboxy') .'</p>';
 
              return $_escaped_message;
 
@@ -295,7 +309,8 @@ if (! class_exists('Max_Boxy')) {
 
             $args = array(
                 'labels'              => $labels,
-                'supports'            => array( 'title', 'editor' ),
+                'supports'            => array( 'title', 'editor', 'revisions', 'author', 'page-attributes', 'custom-fields' ),
+                'taxonomies'          => array( 'maxboxy_cat', 'maxboxy_tag' ),
                 'show_in_rest'        => true,
                 'hierarchical'        => false,
                 'public'              => true,
@@ -338,7 +353,7 @@ if (! class_exists('Max_Boxy')) {
 
             $args = array(
                 'labels'              => $labels,
-                'supports'            => array( 'title', 'editor' ),
+                'supports'            => array( 'title', 'editor', 'revisions', 'author', 'page-attributes', 'custom-fields' ),
                 'taxonomies'          => array( 'maxboxy_cat', 'maxboxy_tag' ),
                 'show_in_rest'        => true,
                 'hierarchical'        => false,

@@ -227,21 +227,25 @@ jQuery(document).ready(function($) {
 	 */
 
 	// Major maxboxy's settings tabs (in Metaboxes)
-	$('.major-maxboxy-options.csf-field-tabbed .csf-tabbed-nav ').css({
+	$('.major-maxboxy-options.csf-field-tabbed .csf-tabbed-nav').css({
 		'display'   : 'flex',
+		'flex-direction' : 'row',
+		'width': 'fit-content',
 		'text-align': 'center',
 		'overflow-x': 'auto',
 	});
 
 	$('.post-type-float_any, .post-type-inject_any').find('.postbox-header h2').css({
-		'padding': '18 24px',
+		'padding': '18px 24px',
 		'font-style': 'italic',
 	});
 
 	$('.major-maxboxy-options.csf-field-tabbed .csf-tabbed-nav a').css({
-			'margin-bottom' : 'auto',
-			'margin-right': 0,
-			'padding': '18px 12px',
+		'display':'flex',
+		'flex-direction':'column',
+		'margin-bottom' : 'auto',
+		'margin-right': 0,
+		'padding': '12px',
 	});
 
 	$('.major-maxboxy-options.csf-field-tabbed').css({

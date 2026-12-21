@@ -260,7 +260,13 @@ if (! class_exists('Max_Boxy')) {
         public static function admin_menu()
         {
 
-            add_menu_page('MaxBoxy', 'MaxBoxy', 'edit_pages', 'admin.php?page=maxboxy-settings', false, 'dashicons-layout', 80);
+            // Use the core SVG icon when available; retain the Dashicon fallback for older versions (dashicon for < 7.2, svg for >= 7.2)
+            $svg_icon        = 'core-admin/layout';
+            $svg_or_dashicon = function_exists( 'wp_is_valid_icon_name' ) && wp_is_valid_icon_name( $svg_icon )
+                ? $svg_icon
+                : 'dashicons-layout';
+
+            add_menu_page('MaxBoxy', 'MaxBoxy', 'edit_pages', 'admin.php?page=maxboxy-settings', false, $svg_or_dashicon, 80);
             add_submenu_page('admin.php?page=maxboxy-settings', '', 'Settings', 'manage_options', 'admin.php?page=maxboxy-settings', false);
 
             $strain_label = __('Strain: ', 'maxboxy');

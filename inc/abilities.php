@@ -46,6 +46,8 @@ if (! function_exists('maxboxy_register_abilities') ) {
             'label' => __( 'MaxBoxy - Get or Update MaxBoxy Panel Options', 'maxboxy' ),
             'description' => __( 'Read or update options for a specific FloatAny (float_any) or InjectAny (inject_any) panel. Provide panel_id. If panel_id is omitted, this ability lists accessible panel IDs and titles for both strains. Before updating an option, consult the official MaxBoxy documentation for its valid values: https://maxpressy.com/maxboxy/documentation/. The loading_options fields auto_loading, test_mode, and location accept only their documented values. panel_roles depends on panel_type and post_type; rotator_* options are available only when panel_roles includes role-rotator.', 'maxboxy' ),
             'category' => 'maxboxy-ai-tools',
+            // WordPress 7.2 adds this argument; omit it on earlier supported versions with an empty array.
+            ...( method_exists( 'WP_Ability', 'get_required_capabilities' ) ? array( 'required_capabilities' => array( 'edit_posts' ) ) : array() ),
             'execute_callback' => 'maxboxy_ability_callback_get_maxboxy_panel_options',
             'permission_callback' => function( $input ) {
                 $panel_id = isset( $input['panel_id'] ) ? absint( $input['panel_id'] ) : 0;
@@ -352,6 +354,7 @@ if (! function_exists('maxboxy_register_abilities') ) {
             'label' => __( 'MaxBoxy - Get or Update Global Settings', 'maxboxy' ),
             'description' => __( 'Read the currently saved MaxBoxy global settings by default, or update one available option using action "update", option_key, and option_value. Availability depends on multisite status, MaxBoxy Pro licensing, conversions, and the Splitter addon.', 'maxboxy' ),
             'category' => 'maxboxy-ai-tools',
+            ...( method_exists( 'WP_Ability', 'get_required_capabilities' ) ? array( 'required_capabilities' => array( 'manage_options' ) ) : array() ),
             'execute_callback' => 'maxboxy_ability_callback_global_settings',
             'permission_callback' => function() {
                 return current_user_can( 'manage_options' );
@@ -469,6 +472,7 @@ if (! function_exists('maxboxy_register_abilities') ) {
             'label' => __( 'MaxBoxy - List Patterns', 'maxboxy' ),
             'description' => __( 'Lists MaxBoxy pattern categories by default. Set category to list patterns in that category. Set pattern_name to retrieve one pattern\'s block markup.', 'maxboxy' ),
             'category' => 'maxboxy-ai-tools',
+            ...( method_exists( 'WP_Ability', 'get_required_capabilities' ) ? array( 'required_capabilities' => array( 'edit_posts' ) ) : array() ),
             'execute_callback' => 'maxboxy_ability_callback_patterns_list',
             'permission_callback' => function() {
                 return current_user_can( 'edit_posts' );

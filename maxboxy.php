@@ -14,7 +14,7 @@
  * Plugin URI:          https://maxpressy.com/maxboxy/wordpress-floating-content-box-plugin-injection/
  * Version:             1.2.3
  * Requires at least:   7.0
- * Requires PHP:        8.0
+ * Requires PHP:        8.1
  *
  * Author:              MaxPressy
  * Author URI:          https://maxpressy.com

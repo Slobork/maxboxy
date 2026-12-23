@@ -4,7 +4,7 @@ Tags: popup, notifications, floating content, alerts, content box
 Stable tag: 1.2.3
 Tested up to: 7.2
 Requires at least: 7.0
-Requires PHP: 8.0
+Requires PHP: 8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
